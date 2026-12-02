@@ -312,4 +312,20 @@ export default StyleSheet.create({
         height: 7,
         borderRadius: 4,
     },
+    clearSearchBtn: {
+        paddingLeft: 6,
+        paddingRight: 8,
+    },
+    categoryChipActive: {
+        borderWidth: 2,
+        borderColor: '#fff',
+    },
+    emptySearchBox: {
+        paddingVertical: 32,
+        paddingHorizontal: 12,
+    },
+    emptySearchText: {
+        color: '#747688',
+        fontSize: 14,
+    },
 });

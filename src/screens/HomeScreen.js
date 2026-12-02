@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Image, ScrollView, FlatList } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -19,6 +19,8 @@ const UPCOMING_EVENTS = [
         date: '10',
         month: 'JUNE',
         title: 'International Band Mu...',
+        fullTitle: 'International Band Music Concert',
+        category: 'music',
         going: '+20 Going',
         location: '36 Guild Street London, UK',
         image: require('../../assets/event-hands.png'),
@@ -28,6 +30,8 @@ const UPCOMING_EVENTS = [
         date: '10',
         month: 'JUNE',
         title: 'Jo Malone...',
+        fullTitle: "Jo Malone London's Mother's Day Presents",
+        category: 'art',
         going: '+20 Going',
         location: 'Radius Gallery...',
         image: require('../../assets/event-jomalone.png'),
@@ -43,6 +47,19 @@ const ATTENDEE_AVATARS = [
 export default function HomeScreen() {
     const navigation = useNavigation();
     const insets = useSafeAreaInsets();
+    const [searchQuery, setSearchQuery] = useState('');
+    const [selectedCategory, setSelectedCategory] = useState(null);
+
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const filteredEvents = UPCOMING_EVENTS.filter((item) => {
+        const matchesCategory = !selectedCategory || item.category === selectedCategory;
+        const matchesQuery =
+            !normalizedQuery ||
+            item.title.toLowerCase().includes(normalizedQuery) ||
+            item.fullTitle.toLowerCase().includes(normalizedQuery) ||
+            item.location.toLowerCase().includes(normalizedQuery);
+        return matchesCategory && matchesQuery;
+    });
 
     return (
         <View style={styles.container}>
@@ -80,7 +97,15 @@ export default function HomeScreen() {
                                 placeholder="Search..."
                                 placeholderTextColor="rgba(255,255,255,0.4)"
                                 style={styles.searchInput}
+                                value={searchQuery}
+                                onChangeText={setSearchQuery}
+                                returnKeyType="search"
                             />
+                            {searchQuery.length > 0 && (
+                                <TouchableOpacity onPress={() => setSearchQuery('')} style={styles.clearSearchBtn}>
+                                    <Ionicons name="close-circle" size={18} color="rgba(255,255,255,0.75)" />
+                                </TouchableOpacity>
+                            )}
                         </View>
                         <TouchableOpacity style={styles.filterButton}>
                             <View style={styles.filterIconCircle}>
@@ -97,20 +122,28 @@ export default function HomeScreen() {
                     contentContainerStyle={styles.categoryRow}
                     style={styles.categoryScroll}
                 >
-                    {CATEGORIES.map((cat) => (
-                        <TouchableOpacity
-                            key={cat.key}
-                            activeOpacity={0.85}
-                            style={[styles.categoryChip, { backgroundColor: cat.color }]}
-                        >
-                            {cat.iconSet === 'mci' ? (
-                                <MaterialCommunityIcons name={cat.icon} size={18} color="#fff" />
-                            ) : (
-                                <Ionicons name={cat.icon} size={18} color="#fff" />
-                            )}
-                            <Text style={styles.categoryText}>{cat.label}</Text>
-                        </TouchableOpacity>
-                    ))}
+                    {CATEGORIES.map((cat) => {
+                        const isSelected = selectedCategory === cat.key;
+                        return (
+                            <TouchableOpacity
+                                key={cat.key}
+                                activeOpacity={0.85}
+                                onPress={() => setSelectedCategory(isSelected ? null : cat.key)}
+                                style={[
+                                    styles.categoryChip,
+                                    { backgroundColor: cat.color },
+                                    isSelected && styles.categoryChipActive,
+                                ]}
+                            >
+                                {cat.iconSet === 'mci' ? (
+                                    <MaterialCommunityIcons name={cat.icon} size={18} color="#fff" />
+                                ) : (
+                                    <Ionicons name={cat.icon} size={18} color="#fff" />
+                                )}
+                                <Text style={styles.categoryText}>{cat.label}</Text>
+                            </TouchableOpacity>
+                        );
+                    })}
                 </ScrollView>
 
                 <View style={styles.sectionHeader}>
@@ -123,10 +156,15 @@ export default function HomeScreen() {
 
                 <FlatList
                     horizontal
-                    data={UPCOMING_EVENTS}
+                    data={filteredEvents}
                     keyExtractor={(item) => item.id}
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={styles.eventsListContent}
+                    ListEmptyComponent={
+                        <View style={styles.emptySearchBox}>
+                            <Text style={styles.emptySearchText}>No matching events found</Text>
+                        </View>
+                    }
                     renderItem={({ item }) => (
                         <TouchableOpacity
                             style={styles.eventCard}

@@ -106,4 +106,28 @@ export default StyleSheet.create({
         marginLeft: 4,
         flex: 1,
     },
+    searchBarContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        backgroundColor: '#F2F2F6',
+        borderRadius: 14,
+        marginHorizontal: 20,
+        marginBottom: 14,
+        paddingHorizontal: 14,
+        height: 44,
+        gap: 8,
+    },
+    searchInput: {
+        flex: 1,
+        fontSize: 14,
+        color: '#120D26',
+    },
+    emptyContainer: {
+        alignItems: 'center',
+        paddingVertical: 40,
+    },
+    emptyText: {
+        fontSize: 14,
+        color: '#747688',
+    },
 });

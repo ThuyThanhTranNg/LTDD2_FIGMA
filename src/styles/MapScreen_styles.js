@@ -95,6 +95,9 @@ const styles = StyleSheet.create({
         fontSize: 14,
         color: '#120D26',
     },
+    clearButton: {
+        paddingLeft: 6,
+    },
     gpsButton: {
         width: 50,
         height: 50,

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
     View,
     Text,
+    TextInput,
     FlatList,
     Image,
     TouchableOpacity,
@@ -54,6 +55,27 @@ const EVENTS_DATA = [
 export default function EventsScreen() {
     const navigation = useNavigation();
     const [activeTab, setActiveTab] = useState('UPCOMING');
+    const [isSearching, setIsSearching] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
+
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const filteredEvents = EVENTS_DATA.filter((item) => {
+        if (!normalizedQuery) return true;
+        return (
+            item.title.toLowerCase().includes(normalizedQuery) ||
+            item.location.toLowerCase().includes(normalizedQuery) ||
+            item.date.toLowerCase().includes(normalizedQuery)
+        );
+    });
+
+    const toggleSearch = () => {
+        if (isSearching) {
+            setSearchQuery('');
+            setIsSearching(false);
+        } else {
+            setIsSearching(true);
+        }
+    };
 
     return (
         <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
@@ -62,10 +84,30 @@ export default function EventsScreen() {
             {/* Header */}
             <View style={styles.header}>
                 <Text style={styles.headerTitle}>Events</Text>
-                <TouchableOpacity style={styles.searchIconBtn}>
-                    <Ionicons name="search" size={22} color="#120D26" />
+                <TouchableOpacity style={styles.searchIconBtn} onPress={toggleSearch}>
+                    <Ionicons name={isSearching ? 'close' : 'search'} size={22} color="#120D26" />
                 </TouchableOpacity>
             </View>
+
+            {isSearching && (
+                <View style={styles.searchBarContainer}>
+                    <Ionicons name="search" size={18} color="#9CA3AF" />
+                    <TextInput
+                        style={styles.searchInput}
+                        placeholder="Search events or locations..."
+                        placeholderTextColor="#9CA3AF"
+                        value={searchQuery}
+                        onChangeText={setSearchQuery}
+                        autoFocus
+                        returnKeyType="search"
+                    />
+                    {searchQuery.length > 0 && (
+                        <TouchableOpacity onPress={() => setSearchQuery('')}>
+                            <Ionicons name="close-circle" size={18} color="#9CA3AF" />
+                        </TouchableOpacity>
+                    )}
+                </View>
+            )}
 
             {/* Tab Filter */}
             <View style={styles.tabContainer}>
@@ -90,10 +132,15 @@ export default function EventsScreen() {
 
             {/* Event List */}
             <FlatList
-                data={EVENTS_DATA}
+                data={filteredEvents}
                 keyExtractor={(item) => item.id}
                 contentContainerStyle={styles.listContent}
                 showsVerticalScrollIndicator={false}
+                ListEmptyComponent={
+                    <View style={styles.emptyContainer}>
+                        <Text style={styles.emptyText}>No matching events found</Text>
+                    </View>
+                }
                 renderItem={({ item }) => (
                     <TouchableOpacity
                         style={styles.card}

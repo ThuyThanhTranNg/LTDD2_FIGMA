@@ -87,7 +87,20 @@ export default function MapScreen() {
     const [searchQuery, setSearchQuery] = useState('');
     const [isBookmarked, setIsBookmarked] = useState(true);
 
-    const activeEvent = MAP_EVENTS.find((e) => e.id === selectedEventId) || MAP_EVENTS[0];
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    const filteredEvents = MAP_EVENTS.filter((item) => {
+        if (!normalizedQuery) return true;
+        return (
+            item.title.toLowerCase().includes(normalizedQuery) ||
+            item.location.toLowerCase().includes(normalizedQuery) ||
+            item.category.toLowerCase().includes(normalizedQuery)
+        );
+    });
+
+    const activeEvent =
+        filteredEvents.find((e) => e.id === selectedEventId) ||
+        filteredEvents[0] ||
+        MAP_EVENTS[0];
 
     const renderCategoryIcon = (cat) => {
         if (cat.iconLib === 'MaterialCommunityIcons') {
@@ -126,7 +139,7 @@ export default function MapScreen() {
                 <Text style={[styles.streetLabel, { top: '62%', left: '42%' }]}>NE 8th St</Text>
 
                 {/* Interactive Category Pins */}
-                {MAP_EVENTS.map((item) => {
+                {filteredEvents.map((item) => {
                     const isSelected = item.id === selectedEventId;
                     return (
                         <TouchableOpacity
@@ -174,7 +187,13 @@ export default function MapScreen() {
                             placeholderTextColor="#9CA3AF"
                             value={searchQuery}
                             onChangeText={setSearchQuery}
+                            returnKeyType="search"
                         />
+                        {searchQuery.length > 0 && (
+                            <TouchableOpacity onPress={() => setSearchQuery('')} style={styles.clearButton}>
+                                <Ionicons name="close-circle" size={18} color="#9CA3AF" />
+                            </TouchableOpacity>
+                        )}
                     </View>
 
                     <TouchableOpacity
