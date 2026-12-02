@@ -4,6 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useNavigation, DrawerActions } from '@react-navigation/native';
+import InviteFriendModal from '../components/InviteFriendModal';
+import FilterModal from '../components/FilterModal';
 import styles from '../styles/HomeScreen_styles';
 
 const CATEGORIES = [
@@ -49,16 +51,21 @@ export default function HomeScreen() {
     const insets = useSafeAreaInsets();
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState(null);
+    const [inviteVisible, setInviteVisible] = useState(false);
+    const [filterVisible, setFilterVisible] = useState(false);
+    const [activeFilterCategories, setActiveFilterCategories] = useState([]);
 
     const normalizedQuery = searchQuery.trim().toLowerCase();
     const filteredEvents = UPCOMING_EVENTS.filter((item) => {
         const matchesCategory = !selectedCategory || item.category === selectedCategory;
+        const matchesFilterCategories =
+            activeFilterCategories.length === 0 || activeFilterCategories.includes(item.category);
         const matchesQuery =
             !normalizedQuery ||
             item.title.toLowerCase().includes(normalizedQuery) ||
             item.fullTitle.toLowerCase().includes(normalizedQuery) ||
             item.location.toLowerCase().includes(normalizedQuery);
-        return matchesCategory && matchesQuery;
+        return matchesCategory && matchesFilterCategories && matchesQuery;
     });
 
     return (
@@ -110,7 +117,10 @@ export default function HomeScreen() {
                                 </TouchableOpacity>
                             )}
                         </View>
-                        <TouchableOpacity style={styles.filterButton}>
+                        <TouchableOpacity
+                            style={styles.filterButton}
+                            onPress={() => setFilterVisible(true)}
+                        >
                             <View style={styles.filterIconCircle}>
                                 <Ionicons name="filter" size={13} color="#4A43EC" />
                             </View>
@@ -220,7 +230,11 @@ export default function HomeScreen() {
                     )}
                 />
 
-                <TouchableOpacity activeOpacity={0.9} style={styles.inviteBanner}>
+                <TouchableOpacity
+                    activeOpacity={0.9}
+                    style={styles.inviteBanner}
+                    onPress={() => setInviteVisible(true)}
+                >
                     <View style={styles.inviteLeft}>
                         <Text style={styles.inviteTitle}>Invite your friends</Text>
                         <Text style={styles.inviteSubtitle}>Get $20 for ticket</Text>
@@ -247,6 +261,16 @@ export default function HomeScreen() {
                     </TouchableOpacity>
                 </View>
             </ScrollView>
+
+            <InviteFriendModal
+                visible={inviteVisible}
+                onClose={() => setInviteVisible(false)}
+            />
+            <FilterModal
+                visible={filterVisible}
+                onClose={() => setFilterVisible(false)}
+                onApply={({ categories }) => setActiveFilterCategories(categories)}
+            />
         </View>
     );
 }

@@ -11,6 +11,7 @@ import {
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useNavigation, useRoute } from '@react-navigation/native';
+import ShareModal from '../components/ShareModal';
 import styles from '../styles/EventDetailsScreen_styles';
 
 export default function EventDetailsScreen() {
@@ -21,6 +22,7 @@ export default function EventDetailsScreen() {
     const [isBookmarked, setIsBookmarked] = useState(false);
     const [isFollowing, setIsFollowing] = useState(false);
     const [isExpanded, setIsExpanded] = useState(false);
+    const [shareVisible, setShareVisible] = useState(false);
 
     // Event data (allow override via route params if provided)
     const event = {
@@ -49,7 +51,7 @@ export default function EventDetailsScreen() {
     };
 
     const handleInvite = () => {
-        Alert.alert('Invite Friends', 'Share this event with your friends to get rewards!');
+        setShareVisible(true);
     };
 
     return (
@@ -194,6 +196,11 @@ export default function EventDetailsScreen() {
                     </View>
                 </TouchableOpacity>
             </View>
+            <ShareModal
+                visible={shareVisible}
+                onClose={() => setShareVisible(false)}
+                eventTitle={event.title}
+            />
         </View>
     );
 }
