@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, AntDesign } from '@expo/vector-icons';
-import styles from './SignUpScreen_styles';
+import styles from '../styles/SignUpScreen_styles';
 
 export default function SignUpScreen({ navigation }) {
     const [fullName, setFullName] = useState('');

@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import styles from './ResetPasswordScreen_styles';
+import styles from '../styles/ResetPasswordScreen_styles';
 
 export default function ResetPasswordScreen({ navigation }) {
     const [email, setEmail] = useState('');

@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import styles from './VerificationScreen_styles';
+import styles from '../styles/VerificationScreen_styles';
 
 export default function VerificationScreen({ navigation }) {
     const [code, setCode] = useState(['', '', '', '']);

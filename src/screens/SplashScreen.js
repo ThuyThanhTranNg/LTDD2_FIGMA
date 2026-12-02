@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Image, StatusBar, TouchableOpacity } from 'react-native';
-import styles from './SplashScreen_styles';
+import styles from '../styles/SplashScreen_styles';
 
 export default function SplashScreen({ navigation }) {
     return (

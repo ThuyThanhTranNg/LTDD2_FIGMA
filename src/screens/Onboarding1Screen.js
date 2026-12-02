@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import styles from './Onboarding1Screen_styles';
+import styles from '../styles/Onboarding1Screen_styles';
 
 export default function Onboarding1Screen({ navigation }) {
     return (
@@ -32,7 +32,7 @@ export default function Onboarding1Screen({ navigation }) {
                             <View style={styles.dot} />
                         </View>
 
-                        <TouchableOpacity onPress={() => navigation.navigate('SignIn')}>
+                        <TouchableOpacity onPress={() => navigation.navigate('Onboarding2')}>
                             <Text style={styles.nextText}>Next</Text>
                         </TouchableOpacity>
                     </View>

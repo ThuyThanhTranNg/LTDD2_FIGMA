@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Switch, Image, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons, AntDesign } from '@expo/vector-icons';
-import styles from './SignInScreen_styles';
+import styles from '../styles/SignInScreen_styles';
 
 export default function SignInScreen({ navigation }) {
     const [email, setEmail] = useState('');
@@ -33,6 +33,7 @@ export default function SignInScreen({ navigation }) {
                         autoCapitalize="none"
                     />
                 </View>
+
 
                 <View style={styles.inputWrapper}>
                     <Ionicons name="lock-closed-outline" size={20} color="#9CA3AF" style={styles.inputIcon} />
