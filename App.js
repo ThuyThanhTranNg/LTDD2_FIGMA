@@ -14,6 +14,7 @@ import VerificationScreen from './src/screens/VerificationScreen';
 import MainDrawer from './src/navigation/MainDrawer';
 import EventDetailsScreen from './src/screens/EventDetailsScreen';
 import OrganizerProfileScreen from './src/screens/OrganizerProfileScreen';
+import NotificationScreen from './src/screens/NotificationScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -33,6 +34,7 @@ export default function App() {
           <Stack.Screen name="MainTabs" component={MainDrawer} />
           <Stack.Screen name="EventDetails" component={EventDetailsScreen} />
           <Stack.Screen name="OrganizerProfile" component={OrganizerProfileScreen} />
+          <Stack.Screen name="Notification" component={NotificationScreen} />
         </Stack.Navigator>
       </NavigationContainer>
     </AuthProvider>

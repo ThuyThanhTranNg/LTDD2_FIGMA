@@ -83,7 +83,10 @@ export default function HomeScreen() {
                             </View>
                             <Text style={styles.locationValue}>New York, USA</Text>
                         </View>
-                        <TouchableOpacity style={styles.notificationButton}>
+                        <TouchableOpacity
+                            style={styles.notificationButton}
+                            onPress={() => navigation.navigate('Notification')}
+                        >
                             <Ionicons name="notifications-outline" size={20} color="#fff" />
                             <View style={styles.notificationDot} />
                         </TouchableOpacity>
